@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Huellas España Alert</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:480px;margin:auto}
+.header{text-align:center;padding:25px 10px}
+.logo{font-size:48px}
+h1{font-size:25px;margin:10px 0}
+.sub{color:#aab6c8;font-size:14px}
+.card{
+ background:#1c293c;padding:20px;
+ border-radius:17px;margin:15px 0;
+}
+label{display:block;margin:15px 0 7px;color:#dce5f2}
+select{
+ width:100%;padding:14px;border:0;border-radius:9px;
+ background:#f3f5f8;color:#182235;font-size:15px;
+}
+button{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ background:#2878f0;color:white;font-size:16px;
+ font-weight:bold;margin-top:12px;
+}
+.secondary{background:#34445c}
+.status{color:#aab6c8;font-size:14px;line-height:1.6}
+.green{color:#65df9a}
+.warning{
+ background:#3a3020;color:#ffdc91;padding:13px;
+ border-radius:10px;font-size:13px;line-height:1.6;
+}
+.footer{text-align:center;color:#8391a5;font-size:12px;margin:25px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <div class="header">
+  <div class="logo">🇪🇸</div>
+  <h1>Huellas España Alert</h1>
+  <div class="sub">Sistema de avisos para citas de extranjería</div>
+ </div>
+
+ <div class="card">
+  <h3>⚙️ Configurar búsqueda</h3>
+
+  <label>Tipo de trámite</label>
+  <select id="tramite">
+   <option value="POLICÍA-TOMA DE HUELLAS (EXPEDICIÓN DE TARJETA) INICIAL, RENOVACIÓN, DUPLICADO Y LEY 14/2013">
+    Toma de huellas – Primera expedición de TIE
+   </option>
+  </select>
+
+  <label>Provincia</label>
+  <select id="provincia">
+   <option value="TODAS">Toda España</option>
+   <option>Madrid</option>
+   <option>Toledo</option>
+   <option>Barcelona</option>
+   <option>Valencia</option>
+   <option>Sevilla</option>
+   <option>Murcia</option>
+   <option>Alicante</option>
+   <option>Zaragoza</option>
+   <option>Granada</option>
+   <option>Málaga</option>
+   <option>Almería</option>
+   <option>Girona</option>
+   <option>Tarragona</option>
+   <option>Castellón</option>
+   <option>Bilbao</option>
+   <option>Valladolid</option>
+   <option>Salamanca</option>
+   <option>Ciudad Real</option>
+   <option>Guadalajara</option>
+   <option>Cuenca</option>
+   <option>Albacete</option>
+   <option>Cáceres</option>
+   <option>Badajoz</option>
+   <option>Cádiz</option>
+   <option>Córdoba</option>
+   <option>Huelva</option>
+   <option>Jaén</option>
+   <option>Asturias</option>
+   <option>A Coruña</option>
+   <option>Las Palmas</option>
+   <option>Tenerife</option>
+   <option>Navarra</option>
+   <option>La Rioja</option>
+   <option>Huesca</option>
+   <option>Teruel</option>
+   <option>Lleida</option>
+   <option>León</option>
+   <option>Burgos</option>
+   <option>Palencia</option>
+   <option>Segovia</option>
+   <option>Soria</option>
+   <option>Zamora</option>
+   <option>Ávila</option>
+   <option>Lugo</option>
+   <option>Ourense</option>
+   <option>Pontevedra</option>
+   <option>Cantabria</option>
+   <option>Álava</option>
+   <option>Guipúzcoa</option>
+   <option>Vizcaya</option>
+   <option>Ceuta</option>
+   <option>Melilla</option>
+  </select>
+
+  <button onclick="guardar()">Guardar configuración</button>
+  <p id="guardado" class="status"></p>
+ </div>
+
+ <div class="card">
+  <h3>🔔 Notificaciones</h3>
+  <p class="status">Activa las notificaciones para recibir avisos de prueba en tu móvil.</p>
+  <button onclick="activar()">Activar notificaciones</button>
+  <button class="secondary" onclick="probar()">Probar notificación</button>
+  <p id="estado" class="status">Estado: pendiente</p>
+ </div>
+
+ <div class="card">
+  <h3>📅 Cita previa oficial</h3>
+  <p class="status">Accede al portal oficial de Administraciones Públicas para consultar las citas.</p>
+  <button onclick="abrirCita()">Abrir Cita Previa</button>
+ </div>
+
+ <div class="warning">
+  ⚠️ Esta versión todavía no consulta automáticamente la disponibilidad de citas. Nunca compartas tu NIE, pasaporte ni contraseñas en esta versión.
+ </div>
+
+ <div class="footer">
+  Huellas España Alert · Versión inicial
+ </div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function guardar(){
+ const config = {
+  tramite: $("tramite").value,
+  provincia: $("provincia").value
+ };
+ localStorage.setItem("huellas_config",JSON.stringify(config));
+ $("guardado").textContent="✓ Configuración guardada correctamente";
+}
+
+function cargar(){
+ const config = JSON.parse(localStorage.getItem("huellas_config") || "null");
+ if(config){
+  $("tramite").value=config.tramite;
+  $("provincia").value=config.provincia;
+  $("guardado").textContent="Configuración cargada";
+ }
+}
+
+async function activar(){
+ try{
+  if(!("Notification" in window)){
+   $("estado").textContent="Este navegador no permite notificaciones.";
+   return;
+  }
+  const permission=await Notification.requestPermission();
+  if(permission!=="granted"){
+   $("estado").textContent="Permiso de notificaciones no concedido.";
+   return;
+  }
+  if(!("serviceWorker" in navigator)){
+   $("estado").textContent="Service Worker no disponible.";
+   return;
+  }
+  await navigator.serviceWorker.register("./sw.js");
+  $("estado").innerHTML='<span class="green">✓ Notificaciones activadas</span>';
+ }catch(e){
+  $("estado").textContent="Error: "+e.message;
+ }
+}
+
+async function probar(){
+ try{
+  if(Notification.permission!=="granted"){
+   $("estado").textContent="Primero activa las notificaciones.";
+   return;
+  }
+  const registration=await navigator.serviceWorker.ready;
+  await registration.showNotification("Huellas España Alert",{
+   body:"¡Las notificaciones de prueba funcionan correctamente!",
+   icon:"https://github.githubassets.com/favicons/favicon.png"
+  });
+  $("estado").innerHTML='<span class="green">✓ Notificación enviada</span>';
+ }catch(e){
+  $("estado").textContent="Error: "+e.message;
+ }
+}
+
+function abrirCita(){
+ window.open(
+  "https://sede.administracionespublicas.gob.es/pagina/index/directorio/icpplus",
+  "_blank"
+ );
+}
+
+cargar();
+</script>
+</body>
+</html>
