@@ -1,0 +1,13 @@
+
+{
+  "name": "Huellas España Alert",
+  "short_name": "Huellas Alert",
+  "description": "Avisos y acceso a citas para la toma de huellas en España",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#12345a",
+  "lang": "es"
+}
