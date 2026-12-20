@@ -3,6 +3,8 @@ name: Huellas España Monitor
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
 
 jobs:
   monitor:
@@ -20,13 +22,8 @@ jobs:
           with open("oficinas.json", encoding="utf-8") as f:
               config = json.load(f)
 
-          total = 0
-
           for provincia in config["provincias"]:
-              count = len(provincia["oficinas"])
-              total += count
-              print(f'{provincia["nombre"]}: {count} oficinas')
+              print(f'{provincia["nombre"]}: {len(provincia["oficinas"])} oficinas')
 
-          print(f"Total de oficinas: {total}")
           print("Configuracion correcta")
           PY
