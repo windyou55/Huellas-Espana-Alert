@@ -1,0 +1,37 @@
+
+{
+  "tramite": "POLICÍA-TOMA DE HUELLAS (EXPEDICIÓN DE TARJETA) INICIAL, RENOVACIÓN, DUPLICADO Y LEY 14/2013",
+  "provincias": [
+    {
+      "nombre": "Madrid",
+      "oficinas": [
+        "CNP Comisaría de Parla",
+        "CNP Comisaría de Getafe",
+        "CNP Comisaría de Fuenlabrada",
+        "CNP Comisaría de Leganés",
+        "CNP Comisaría de Móstoles",
+        "CNP Comisaría de Alcorcón",
+        "CNP Distrito San Blas-Vicálvaro",
+        "CNP Santa Engracia",
+        "CNP San Felipe",
+        "CNP Comisaría de Rivas Vaciamadrid",
+        "CNP Comisaría de Torrejón de Ardoz",
+        "Oficina Extranjería Avenida de Plaza de Toros"
+      ]
+    },
+    {
+      "nombre": "Toledo",
+      "oficinas": [
+        "CNP JEFATURA SUPERIOR DE POLICIA, AV. PORTUGAL, S/N, TOLEDO",
+        "OFICINA EXTRANJEROS TOLEDO, RONDA DE BUENAVISTA, 57, TOLEDO",
+        "POLICIA TOLEDO, RONDA DE BUENAVISTA, 57, TOLEDO"
+      ]
+    },
+    {
+      "nombre": "Talavera de la Reina",
+      "oficinas": [
+        "CNP POLICIA TALAVERA DE LA REINA, CARLOS BARRAL, 2, TALAVERA DE LA REINA"
+      ]
+    }
+  ]
+}
